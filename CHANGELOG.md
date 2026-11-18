@@ -4,7 +4,7 @@ Versions follow semver; the commit type is the bump (`feat` minor, `fix`
 patch, a breaking change minor while below 1.0). Entries are distilled from
 the commits. Before 0.6.0, the tags and `git log` hold the changes.
 
-## Unreleased
+## 0.7.0
 
 kb carries the pattern of a private workspace with the public part in a subfolder, for a repository that is public or about to be.
 
