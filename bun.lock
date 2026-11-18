@@ -8,7 +8,7 @@
         "js-yaml": "^3.14.1",
       },
       "devDependencies": {
-        "@tekne/wf": "^0.5.0",
+        "@tekne/wf": "^0.11.0",
         "@types/bun": "^1.4.3",
         "typescript": "^7.0.2",
         "vitepress": "^1.6.4",
@@ -195,7 +195,7 @@
 
     "@shikijs/vscode-textmate": ["@shikijs/vscode-textmate@10.1.0", "", {}, "sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ=="],
 
-    "@tekne/wf": ["@tekne/wf@0.5.0", "https://npm.tekne.studio/@tekne/wf/-/wf-0.5.0.tgz", { "bin": { "wf": "src/cli.ts" } }, "sha512-/ZgaSB0K5KPtZ1KvcCo1mdPZsyEJImxG/5Mqnu6MvOAJ+Q26lJu2pD9NCb0FZhYo8rDgacm/Kw7u+xJBvb6hCA=="],
+    "@tekne/wf": ["@tekne/wf@0.11.0", "https://npm.tekne.studio/@tekne/wf/-/wf-0.11.0.tgz", { "bin": { "wf": "src/cli.ts" } }, "sha512-CnDwIvjryH6skqz31ANlENvM9T1MgIDB0wIqm627jvKPndVt60PpdykEWkYL0mZEnOif8qtL32HB9U00ovM/dw=="],
 
     "@types/bun": ["@types/bun@1.4.3", "", { "dependencies": { "bun-types": "1.4.3" } }, "sha512-N67Pqy8JXbAY/j0tNraS3V5mubGvc6rrrNDmDCtZLlFzccbUJPDb0tvgUBC5q4m8ybkP93Jcn1QB+RYQ6PvBhw=="],
 
