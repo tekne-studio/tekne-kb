@@ -31,6 +31,8 @@ The checkpoint ([the roadmap guide](../guides/roadmap.md#the-checkpoint)) on one
 
 - `kb check` warns on a Rejected line that says no alternative was recorded: worth it only if such filler shows up again ([the decision](decisions/2026-10-22-empty-rejected-warning-states-the-criterion.md)).
 
+- `kb decision move <id> --lives-in <old> --to <new>` (or a rename that `kb check` offers to apply): when a doc section a decision lives in is renamed, the only way out today is editing the frontmatter by hand, which the rules forbid (one project hit it twice in one day, 2026-11-09).
+
 ### Questions
 
 - `unblocks` takes a list, for a question that blocks several items.
