@@ -45,7 +45,7 @@ What a single repository shows the day it becomes public, none of it secret and 
 
 - **The public history starts at the commit that creates `<core>/`.** Earlier commits stay in the workspace.
 - **A commit that touches only `docs/`, AGENTS.md or the tooling never reaches it.** A commit that touches both sides reaches it with the core's half of the change, and its whole message.
-- **The message of a commit that touches `<core>/` is public:** it cites no private doc, decision, client or tracker card, and it is written in the public repository's language. The project part of AGENTS.md says so, in one line.
+- **The message of a commit that touches `<core>/` is public, and stands alone:** it says what changed and why in its own words, in a description full enough for a reader who has only the public repository, in that repository's language. It never cites a private doc, decision, client or tracker card: where a private commit would write "see the decision", this one writes the reason. The project part of AGENTS.md says so, in one line.
 - **What a commit removes stays visible** in the commits before it: a name that entered the core is out only when the sweep refuses it before the push.
 - **Deliver by merge and fast-forward, never rebase or squash:** the commits of an outside pull request keep their hashes on the way in and on the way back.
 
@@ -102,7 +102,7 @@ In both:
 
 - **A reference into the core starts at the workspace root:** `--lives-in /<core>/README.md#install`, `--lives-in /<core>/src/server.ts`. `kb check` checks the file, and the anchor of a markdown one; `kb why <core>/src/server.ts` lists the decisions behind it.
 - **A generated block in the core** (`plugins.generated`) names its file from the workspace root, `<core>/docs/commands.md`; `kb gen` writes it and `kb check` fails on a stale one. The markers are HTML comments and render as nothing in the core's VitePress.
-- **The core's comments carry their own why.** A comment in `<core>/` is public: it never cites a private doc. kb does not tell the two sides apart, so the sweep refuses the reference.
+- **The core's comments carry their own why.** A comment in `<core>/` is public: it never cites a private doc; it explains the reason in its own words. kb does not tell the two sides apart, so the sweep reads the tree for the reference, and refuses it.
 - **`kb manual setup` records the public manual's choices** (`access: public`, `site: manual`). A private site of the technical docs, with kb's VitePress integration, stays in the workspace.
 - **AGENTS.md, CLAUDE.md and the shared rules** are the workspace's. The core has none; what a contributor needs is in its README.
 
