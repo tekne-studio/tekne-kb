@@ -51,7 +51,7 @@ What a single repository shows the day it becomes public, none of it secret and 
 
 ## The publish script
 
-kb ships none: the script is the project's, about fifty lines of shell around `git subtree`, which comes with git. What it does, in order:
+kb ships none: the script is the project's, a short shell script around `git subtree`, which comes with git, and most of it is the sweep. What it does, in order:
 
 1. **Refuses** a dirty tree, a detached HEAD and a delivery in progress: the rejoin commits on the branch, so nothing else may be delivering to it.
 2. **Pins HEAD:** a commit that lands during the run stays out of the split, and so out of the sweep.
