@@ -43,3 +43,4 @@ The project section below wins where the two differ.
 - Look around what you touch: stale, duplicated, inconsistent or more complex than needed. Small and same topic: fix it in the same commit and say so; bigger: point it out and propose.
 - One question at a time, with your recommendation, when the choice is genuinely theirs; otherwise pick the conventional option, say so, and go on.
 - Destructive or outward-facing actions (deleting, pushing to a shared environment, sending) wait for an explicit yes.
+- A repository that is public, or about to be: `kb guide workspace` before the first push (a private workspace, the public part in a subfolder); a public history is never cleaned afterwards.

@@ -4,6 +4,19 @@ Versions follow semver; the commit type is the bump (`feat` minor, `fix`
 patch, a breaking change minor while below 1.0). Entries are distilled from
 the commits. Before 0.6.0, the tags and `git log` hold the changes.
 
+## Unreleased
+
+kb carries the pattern of a private workspace with the public part in a subfolder, for a repository that is public or about to be.
+
+### Upgrading
+
+- `bun kb gen` after upgrading: the block gained a line, and `bun kb check` fails until it is rewritten.
+
+### Added
+
+- `kb guide workspace`: one private repository holds the decisions, the open questions, the roadmap, AGENTS.md and the tooling, and publishes one subfolder by `git subtree split`. The guide has when it applies, the layout, what reaches the public history, the publish script's contract with its sweep, outside contributions, how `kb.config.ts` spans the two sides and how a repository moves into the pattern.
+- The shared rules name the guide for a repository that is public or about to be; `kb init` ends with the question; `kb manual setup` warns on a public manual or one on GitHub Pages.
+
 ## 0.6.3
 
 The shared rules ask for consistency per delivery, not per commit: what reaches the integration branch carries its comments, docs, manual page and roadmap line, and the commits on the way are the project's.

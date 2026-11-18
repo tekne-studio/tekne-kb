@@ -550,6 +550,12 @@ describe('cli', () => {
 		expect(init.exitCode).toBe(1);
 		expect(init.stderr.toString()).toBe('kb: broken config\n');
 	});
+	test('kb init ends by asking whether the repository is public, with the guide to read', () => {
+		write('kb.config.ts', 'export default {};\n');
+		const init = Bun.spawnSync(['bun', join(import.meta.dir, 'cli.ts'), 'init'], { cwd: root });
+		expect(init.exitCode).toBe(0);
+		expect(init.stdout.toString()).toEndWith('\nIs this repository public, or will it be? kb guide workspace, before the first push.\n');
+	});
 	test('a command that writes brings the shared rules up to date; one that reads leaves them', () => {
 		const run = (...args: string[]) => Bun.spawnSync(['bun', join(import.meta.dir, 'cli.ts'), ...args], { cwd: root });
 		const stale = '# Agents\n\n<!-- kb:global -->\nold\n<!-- /kb:global -->\n\n# This project\n';
@@ -645,6 +651,22 @@ Plain markdown.
 		expect(guides.topics(join(root, 'guides'))).toEqual([{ topic: 'manual', summary: 'How to build a manual.' }]);
 		expect(() => guides.readGuide('nope', join(root, 'guides'))).toThrow('no guide "nope" (kb guide lists them)');
 	});
+	test('kb guide lists the workspace guide and prints every chapter of it', () => {
+		const run = (...args: string[]) => Bun.spawnSync(['bun', join(import.meta.dir, 'cli.ts'), ...args], { cwd: root }).stdout.toString();
+		expect(run('guide')).toMatch(/^workspace +One private repository, the workspace, holds /m);
+		const out = run('guide', 'workspace');
+		expect(out).toStartWith('# The workspace: a private repository with the public part in a subfolder\n');
+		expect(out.split('\n').filter((l) => l.startsWith('## '))).toEqual([
+			'## When it applies',
+			'## The layout',
+			'## What reaches the public history',
+			'## The publish script',
+			'## Outside contributions',
+			'## kb across the split',
+			'## Moving a repository into the pattern'
+		]);
+		expect(out).not.toContain('other paths');
+	});
 	test('kb guide works outside a project', () => {
 		const run = (...args: string[]) => Bun.spawnSync(['bun', join(import.meta.dir, 'cli.ts'), ...args], { cwd: root });
 		expect(run('guide').exitCode).toBe(0);
@@ -664,6 +686,7 @@ describe('core rules', () => {
 			'### With the person'
 		]);
 		expect(block).toContain('`bun kb --help` has the commands; `kb guide decisions`, the method');
+		expect(block).toContain('- A repository that is public, or about to be: `kb guide workspace` before the first push');
 		expect(block).not.toMatch(/--(?!help)[a-z]/);
 		expect(guides.readGuide('decisions')).toContain('--rejected "<the alternatives and why not>" --lives-in <doc.md#section>');
 	});
@@ -751,6 +774,26 @@ describe('manual pieces', () => {
 		]);
 		list.file = 'e2e/shots/moved.ts';
 		expect(await problems(c)).toContain('manual.list (kb.config.ts): file e2e/shots/moved.ts does not exist');
+	});
+	// guides/workspace.md § kb across the split
+	test('a manual outside the docs folder (a workspace\'s public core) keeps its list, coverage, scripts and Screens block', async () => {
+		write('core/docs/payment.md', PAGE());
+		write('core/docs/index.md', '# Manual\n');
+		const c = context(
+			root,
+			defineConfig({
+				docs: { groups: ['Product'] },
+				manual: { dir: '../core/docs/', images: '../core/docs/screens', vitepress: true, shots: 'committed', list: () => LIST, screens: () => ['/pay', '/new'], scripts: 'core/e2e/{page}.spec.ts' }
+			})
+		);
+		await check(c, 'gen');
+		expect(readFileSync(join(root, 'core/docs/payment.md'), 'utf8')).toContain('![The card form](./screens/payment/card.png)');
+		expect(await problems(c)).toEqual([
+			"manual.list (kb.config.ts): screen `/new` has no page in the manual: claim it in a page's screens, or put it on the debt list",
+			'core/docs/payment.md: no script core/e2e/payment.spec.ts',
+			'core/docs/payment.md: screenshot core/docs/screens/payment/card.png is missing (the screenshot script writes it)',
+			'core/docs/payment.md: screenshot core/docs/screens/payment/pix.png is missing (the screenshot script writes it)'
+		]);
 	});
 	test('committed screenshots must be there', async () => {
 		write('docs/manual/payment.md', PAGE());
@@ -897,6 +940,14 @@ describe('manual setup', () => {
 	test('warns on a combination that costs something; refuses a value outside the options', () => {
 		write('kb.config.ts', PLAIN);
 		expect(run(...ALL, '--access', 'public').stdout.toString()).toContain('! a public site with the technical docs makes decisions and open questions public');
+		// a public manual, or one on GitHub Pages: the repository's records may go public with it
+		const WORKSPACE = '! a public manual from a repository that also holds decisions, open questions and a roadmap makes them public the day the repository is: kb guide workspace';
+		write('kb.config.ts', PLAIN);
+		expect(run(...ALL, '--access', 'public', '--site', 'manual').stdout.toString()).toContain(WORKSPACE);
+		write('kb.config.ts', PLAIN);
+		expect(run(...ALL, '--publish', 'pages').stdout.toString()).toContain(WORKSPACE);
+		write('kb.config.ts', PLAIN);
+		expect(run(...ALL).stdout.toString()).not.toContain('kb guide workspace');
 		write('kb.config.ts', PLAIN);
 		const bad = run('--publish', 'ftp');
 		expect(bad.exitCode).toBe(1);

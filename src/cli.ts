@@ -148,7 +148,8 @@ async function main(): Promise<number> {
 		const made = await init(process.cwd());
 		console.log(made.length ? made.map((m) => `created ${m}`).join('\n') : 'nothing to do: kb is already set up here');
 		console.log(`\nNext: fill AGENTS.md, add frontmatter (title, group, summary) to each doc, run kb check.
-VitePress: see the README of @tekne/kb § VitePress.`);
+VitePress: see the README of @tekne/kb § VitePress.
+Is this repository public, or will it be? kb guide workspace, before the first push.`);
 		return 0;
 	}
 	if (cmd === 'guide') return guide(sub, opt.all);

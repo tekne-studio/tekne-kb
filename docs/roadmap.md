@@ -48,6 +48,13 @@ The checkpoint ([the roadmap guide](../guides/roadmap.md#the-checkpoint)) on one
 
 - A plan for a roadmap item that spans several tasks: `docs/plans/<slug>.md`, linked from the item, holding the design the task files share; it leaves the repo in the commit that takes the item off Now, its result living in the topic docs by then, and `kb check` fails on a plan whose item is gone. A front of one task keeps its design in the task file (Marlus, 2026-10-26).
 
+### Workspace
+
+- `kb.config.ts` names the public core (the subfolder a workspace publishes, [the workspace guide](../guides/workspace.md)), and `kb check` names what would leak: a decision, a question, the roadmap or an AGENTS.md inside the core, a comment or a doc in the core that cites a private doc, a public manual with `site: all`.
+- With the core named, a comment in the core that cites `docs/x.md` resolves inside the core, as its public reader sees it; today it reads as the private doc, or is not read when `docs.dir` is in the core.
+- `kb check` reads the workspace's second docs folder (links, anchors, frontmatter): today either the private docs or the public manual go unchecked.
+- `manual.dir` and `roadmap.file` take a path from the repo root; today a workspace writes `../<core>/docs/`, and a question names an item as `../../docs/roadmap.md#<item>`.
+
 ### Release
 
 - The version bump runs `bun kb gen`, so the block in AGENTS.md names the version and `kb check` passes on kb's own repo.

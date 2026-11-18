@@ -93,6 +93,8 @@ export function warnings(m: Answers): string[] {
 		out.push('GitHub Pages restricts access only on GitHub Enterprise Cloud; on other plans anyone with the URL reads it, and Pages from a private repository needs a paid plan');
 	if (m.publish === 'repo' && m.shots === 'ci') out.push('GitHub shows the markdown straight from the repository, so the screenshots must be committed (--shots committed)');
 	if (m.access === 'public' && m.auth?.length) out.push('a public manual needs no way in: auth is ignored');
+	if (m.access === 'public' || m.publish === 'pages')
+		out.push('a public manual from a repository that also holds decisions, open questions and a roadmap makes them public the day the repository is: kb guide workspace keeps them in a private workspace, with the public part in a subfolder');
 	return out;
 }
 
