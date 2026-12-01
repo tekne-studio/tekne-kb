@@ -37,6 +37,11 @@ The checkpoint ([the roadmap guide](../guides/roadmap.md#the-checkpoint)) on one
 
 - `unblocks` takes a list, for a question that blocks several items.
 - A question or decision title with a markdown link shows as a link on the site (`inline()` in `vitepress/key.ts` turns only code spans into markup).
+- A command points an open question at a roadmap item (`--unblocks roadmap.md#item`): today only `kb question add` writes `unblocks`, so a question older than its item keeps free text and no item shows it.
+
+### Milestones
+
+- `## Now` comes in several parts, one queue in order; a part with a `**Target:**` date (a `target` label in the config) is a milestone, and its done line says what arrives. An item belongs to the part it sits in, so membership needs no field: `--json` gives each item its part and adds `parts` (`now` keeps its shape), and `kb roadmap done` gives the part each item left from, read from git, and lists a part that left as a milestone reached, with the items that moved to the next part. Work that serves no milestone sits in a part without a target. A project with monthly milestones is proving the format with a page built from `--json` (2026-12-01); `kb roadmap --page` waits for that proof.
 
 ### With wf
 
